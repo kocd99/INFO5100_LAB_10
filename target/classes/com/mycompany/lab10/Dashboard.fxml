@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.lab10.DashboardController">
+   <top>
+      <HBox prefHeight="67.0" prefWidth="600.0" style="-fx-background-color: #334155; -fx-padding: 10;" BorderPane.alignment="CENTER">
+         <children>
+            <Label prefHeight="67.0" prefWidth="194.0" style="-fx-text-fill: white;" text="Condo Management">
+               <font>
+                  <Font size="21.0" />
+               </font>
+            </Label>
+            <Region prefHeight="47.0" prefWidth="236.0" HBox.hgrow="ALWAYS" />
+            <VBox alignment="TOP_RIGHT" prefHeight="47.0" prefWidth="138.0">
+               <children>
+                  <Label fx:id="roleLabel" prefHeight="17.0" prefWidth="105.0" style="-fx-text-fill: white;" text="Label" />
+                  <Label fx:id="usernameLabel" prefHeight="17.0" prefWidth="106.0" style="-fx-text-fill: white;" text="Label" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </top>
+   <left>
+      <VBox prefHeight="333.0" prefWidth="130.0" style="-fx-background-color: #1E293B; -fx-spacing: 10; -fx-padding: 10;" BorderPane.alignment="CENTER">
+         <children>
+            <Button fx:id="requestsButton" mnemonicParsing="false" onAction="#showRequests" prefHeight="26.0" prefWidth="138.0" text="Service Requests" />
+            <Button fx:id="deliveriesButton" mnemonicParsing="false" onAction="#showDeliveries" prefHeight="26.0" prefWidth="131.0" text="Deliveries" />
+            <Button fx:id="unitsButton" mnemonicParsing="false" onAction="#showUnits" prefHeight="26.0" prefWidth="131.0" text="Units" />
+            <Region prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
+            <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#handleLogout" prefHeight="26.0" prefWidth="115.0" text="Logout" />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <StackPane fx:id="contentArea" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+   </center>
+</BorderPane>
