@@ -89,8 +89,7 @@ public class ServiceRequestsController implements Initializable {
 
         //fill the table cols
         idCol.setCellValueFactory( new PropertyValueFactory<>("id"));
-        unitNoCol.setCellValueFactory( new PropertyValueFactory<>("unitNo"));
-        titleCol.setCellValueFactory( new PropertyValueFactory<>("title"));
+        unitNoCol.setCellValueFactory(new PropertyValueFactory<>("unitNumber"));        titleCol.setCellValueFactory( new PropertyValueFactory<>("title"));
         descriptionCol.setCellValueFactory( new PropertyValueFactory<>("description"));
         statusCol.setCellValueFactory(new PropertyValueFactory<>("status"));
 
@@ -164,7 +163,7 @@ public class ServiceRequestsController implements Initializable {
         String sql;
         if (user.isAdmin()) {
             sql = "SELECT * FROM service_requests ORDER BY request_id DESC";
-        } else if (user.isOwner()) {
+        } else if (user.isOwner() || user.isResident()) {
             sql = "SELECT * FROM service_requests WHERE unit_id = ? ORDER BY request_id DESC";
         } else {
             return;
@@ -175,8 +174,9 @@ public class ServiceRequestsController implements Initializable {
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             if (user.isOwner()) {
-                Owner owner = (Owner) user;
-                ps.setInt(1, owner.getUnitId());
+                ps.setInt(1, ((Owner) user).getUnitId());
+            } else if (user.isResident()) {
+                ps.setInt(1, ((Tenant) user).getUnitId());
             }
 
             try (ResultSet results = ps.executeQuery()) {

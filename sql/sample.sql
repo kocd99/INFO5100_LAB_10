@@ -7,7 +7,7 @@ CREATE TABLE units (
     unit_number VARCHAR(10) NOT NULL UNIQUE
 );
 
--- User 
+-- Users Table
 CREATE TABLE users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(100) NOT NULL,
@@ -18,7 +18,7 @@ CREATE TABLE users (
     FOREIGN KEY (unit_id) REFERENCES units(unit_id)
 );
 
--- Service Request Table
+-- Service Requests Table
 CREATE TABLE service_requests (
     request_id INT AUTO_INCREMENT PRIMARY KEY,
     unit_id INT NOT NULL,
@@ -29,7 +29,7 @@ CREATE TABLE service_requests (
     FOREIGN KEY (unit_id) REFERENCES units(unit_id)
 );
 
---Delivery table
+-- Deliveries Table
 CREATE TABLE deliveries (
     delivery_id INT AUTO_INCREMENT PRIMARY KEY,
     unit_id INT NOT NULL,
@@ -41,20 +41,39 @@ CREATE TABLE deliveries (
     FOREIGN KEY (unit_id) REFERENCES units(unit_id)
 );
 
--- Sample units: unit_id is the internal ID, not the unit number.
+-- First Floor
 INSERT INTO units (unit_id, unit_number) VALUES
 (1, '101'),
 (2, '102'),
-(3, '201');
+(3, '103'),
+(4, '104'),
+(5, '105');
 
--- Sample Users
-INSERT INTO users (user_id, full_name, username, password, role, unit_id) VALUES
-(1, 'James', 'super', 'super123', 'SUPER', NULL),
-(2, 'Sarah', 'admin', 'admin123', 'ADMIN', NULL),
-(3, 'John', 'owner', 'owner123', 'OWNER', 1),
-(4, 'Mary', 'tenant', 'tenant123', 'TENANT', 1),
-(5, 'Alex', 'owner2', 'owner123', 'OWNER', 2),
-(6, 'Taylor', 'owner3', 'owner123', 'OWNER', 3);
+-- Second Floor
+INSERT INTO units (unit_id, unit_number) VALUES
+(6, '201'),
+(7, '202'),
+(8, '203'),
+(9, '204'),
+(10, '205');
+
+-- Sample Admins and Superintendents
+INSERT INTO users (full_name, username, password, role, unit_id) VALUES
+('James', 'super', 'super123', 'SUPER', NULL),
+('Sarah', 'admin', 'admin123', 'ADMIN', NULL),
+('Michael', 'super2', 'super123', 'SUPER', NULL);
+
+-- Sample Owners
+INSERT INTO users (full_name, username, password, role, unit_id) VALUES
+('John', 'owner', 'owner123', 'OWNER', 1),
+('Alex', 'owner2', 'owner123', 'OWNER', 2),
+('Taylor', 'owner3', 'owner123', 'OWNER', 6),
+('Emily', 'owner4', 'owner123', 'OWNER', 8);
+
+-- Sample Tenants
+INSERT INTO users (full_name, username, password, role, unit_id) VALUES
+('Mary', 'tenant', 'tenant123', 'TENANT', 1),
+('Daniel', 'tenant2', 'tenant123', 'TENANT', 6);
 
 -- Sample Service Requests
 INSERT INTO service_requests (unit_id, title, description, status) VALUES
@@ -62,15 +81,21 @@ INSERT INTO service_requests (unit_id, title, description, status) VALUES
 (1, 'Heating', 'Heater is not working', 'APPROVED'),
 (2, 'Electrical', 'Bedroom light is not working', 'PENDING'),
 (2, 'Painting', 'Request to repaint the living room', 'REJECTED'),
-(3, 'Door Repair', 'Front door handle is loose', 'COMPLETED');
+(6, 'Door Repair', 'Front door handle is loose', 'COMPLETED'),
+(6, 'Water Pressure', 'Low water pressure in the bathroom', 'PENDING'),
+(8, 'Window Repair', 'Bedroom window does not close properly', 'APPROVED');
 
--- Sample Deliveries
+-- Sample Received Deliveries
 INSERT INTO deliveries (unit_id, courier, description) VALUES
 (1, 'Amazon', 'Small package'),
 (1, 'FedEx', 'Electronic equipment'),
 (2, 'DHL', 'Document envelope'),
-(3, 'UPS', 'Large cardboard box');
+(6, 'UPS', 'Large cardboard box'),
+(8, 'Canada Post', 'Clothing package'),
+(6, 'Amazon', 'Kitchen equipment');
 
-
+-- Sample Picked Up Deliveries
 INSERT INTO deliveries (unit_id, courier, description, status, received_at, picked_up_at) VALUES
-(1, 'Canada Post', 'Book delivery', 'PICKED_UP',DATE_SUB(NOW(), INTERVAL 1 DAY), NOW());
+(1, 'Canada Post', 'Book delivery', 'PICKED_UP', DATE_SUB(NOW(), INTERVAL 1 DAY), NOW()),
+(2, 'Amazon', 'Office supplies', 'PICKED_UP', DATE_SUB(NOW(), INTERVAL 3 DAY), DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(6, 'FedEx', 'Computer accessories', 'PICKED_UP', DATE_SUB(NOW(), INTERVAL 2 DAY), NOW());

@@ -45,6 +45,8 @@
                   <TableColumn fx:id="descriptionCol" prefWidth="75.0" text="Description" />
                   <TableColumn fx:id="statusCol" prefWidth="75.0" text="Status" />
                   <TableColumn fx:id="courierCol" prefWidth="75.0" text="Courier" />
+                  <TableColumn fx:id="pickedUpAtCol" prefWidth="75.0" text="PickedUpAt" />
+                  <TableColumn fx:id="receivedAtCol" prefWidth="75.0" text="ReceivedAt" />
               </columns>
             </TableView>
          </children>

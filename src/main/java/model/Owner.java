@@ -30,11 +30,6 @@ public class Owner extends User {
     public String getRole() {
         return "OWNER";
     }
-
-    @Override
-    public boolean isResident() {
-        return true;
-    }
     
     @Override
     public boolean isOwner() {

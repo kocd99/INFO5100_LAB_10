@@ -19,7 +19,10 @@ public class Unit {
     private int unitId;
     private String unitNumber;
 
+    //owner of the unit
     private Owner owner;
+    
+    //tenants of the apartment
     private ArrayList<Tenant> tenants;
 
     //constructor

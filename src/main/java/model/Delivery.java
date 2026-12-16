@@ -7,6 +7,8 @@ package model;
 import java.sql.*;
 
 import connector.DatabaseConnector;
+import java.time.LocalDateTime;
+
 
 /**
  *
@@ -19,13 +21,18 @@ public class Delivery {
     private String courier;
     private String description;
     private String status;
+    private LocalDateTime receivedAt;
+    private LocalDateTime pickedUpAt;
 
-    public Delivery(int id, Unit unit, String courier, String description, String status) {
+    public Delivery(int id, Unit unit, String courier, String description, String status, LocalDateTime receivedAt, LocalDateTime pickedUpAt) {
         this.id = id;
         this.unit = unit;
         this.courier = courier;
         this.description = description;
         this.status = status;
+        this.receivedAt = receivedAt;
+        this.pickedUpAt = pickedUpAt;
+                
     }
 
     //getters
@@ -35,6 +42,17 @@ public class Delivery {
 
     public Unit getUnit() {
         return unit;
+    }
+    public int getUnitId() {
+        return unit.getUnitId();
+    }
+
+    public LocalDateTime getReceivedAt() {
+        return receivedAt;
+    }
+
+    public LocalDateTime getPickedUpAt() {
+        return pickedUpAt;
     }
 
     public String getCourier() {

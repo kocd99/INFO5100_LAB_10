@@ -64,11 +64,14 @@ public class DashboardController implements Initializable {
 
         usernameLabel.setText("User: " + user.getFullName());
         roleLabel.setText(user.getRole());
+        //roleLabel.setText(string);
 
         // Determine user permissions
-        boolean canViewRequests = user.isAdmin() || user.isResident();
-        boolean canViewDeliveries = user instanceof Super || user.isResident();
+        
+        boolean canViewRequests = user.isAdmin() || user.isOwner() || user.isResident();
+        boolean canViewDeliveries = user.isAdmin() || user.isSuper() || user.isOwner() || user.isResident();
         boolean canViewUnits = user.isAdmin() || user.isSuper();
+        
 
         // Service Requests button
         requestsButton.setVisible(canViewRequests);
@@ -96,8 +99,8 @@ public class DashboardController implements Initializable {
     @FXML
     private void showRequests() {
 
-        //
-        if (user == null || !(user.isAdmin() || user.isResident())) {
+       
+        if (user == null || !(user.isAdmin() || user.isOwner() || user.isResident())) {
             return;
         }
 
@@ -121,11 +124,10 @@ public class DashboardController implements Initializable {
     @FXML
     private void showDeliveries() {
 
-        //only the super and the resident can see it
-        if (user == null || !(user.isSuper() || user.isResident())) {
+        //only the admin super residents can see it
+        if (user == null || !(user.isAdmin() || user.isSuper() || user.isOwner() || user.isResident())) {
             return;
         }
-
         try {
 
             FXMLLoader loader = new FXMLLoader(App.class.getResource("Deliveries.fxml"));

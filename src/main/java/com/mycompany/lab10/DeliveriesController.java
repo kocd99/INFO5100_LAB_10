@@ -10,6 +10,7 @@ import model.*;
 import java.net.URL;
 import java.util.ResourceBundle;
 import java.sql.*;
+import java.time.LocalDateTime;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -53,6 +54,12 @@ public class DeliveriesController implements Initializable {
 
     @FXML
     private TableColumn<Delivery, String> statusCol;
+    
+    @FXML
+    private TableColumn<Delivery, LocalDateTime> receivedAtCol;
+
+    @FXML
+    private TableColumn<Delivery, LocalDateTime> pickedUpAtCol;
 
     private User user;
 
@@ -83,6 +90,8 @@ public class DeliveriesController implements Initializable {
         courierCol.setCellValueFactory( new PropertyValueFactory<>("courier"));
         descriptionCol.setCellValueFactory( new PropertyValueFactory<>("description"));
         statusCol.setCellValueFactory( new PropertyValueFactory<>("status"));
+        receivedAtCol.setCellValueFactory( new PropertyValueFactory<>("receivedAt"));
+        pickedUpAtCol.setCellValueFactory( new PropertyValueFactory<>("pickedUpAt"));
 
         superForm.setVisible(false);
         superForm.setManaged(false);
@@ -114,7 +123,7 @@ public class DeliveriesController implements Initializable {
             return;
         }
 
-        String sql = "INSERT INTO deliveries (unit_id, courier, description) SELECT unit_id, ?, ? FROM units WHERE unit_id = ?";
+        String sql = "INSERT INTO deliveries (unit_id, courier, description, received_at) SELECT unit_id, ?, ?, CURRENT_TIMESTAMP FROM units WHERE unit_id = ?";
 
         try (Connection con = DatabaseConnector.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -124,6 +133,8 @@ public class DeliveriesController implements Initializable {
             ps.setString(1, courierField.getText());
             ps.setString(2, descriptionField.getText());
             ps.setInt(3, Integer.parseInt(unitNoField.getText().trim()));
+            
+            
 
             //exec sql
             int rows = ps.executeUpdate();
@@ -155,12 +166,11 @@ public class DeliveriesController implements Initializable {
             return;
         }
 
+        //create the sql accordingly
         String sql;
-        if (user.isSuper()) {
-            //sql to fill
+        if (user.isAdmin() || user.isSuper()) {
             sql = "SELECT * FROM deliveries ORDER BY delivery_id DESC";
-        } else if (user.isOwner()|| user.isResident()) {
-            //sql to fill
+        } else if (user.isOwner() || user.isResident()) {
             sql = "SELECT * FROM deliveries WHERE unit_id = ? ORDER BY delivery_id DESC";
         } else {
             return;
@@ -170,9 +180,9 @@ public class DeliveriesController implements Initializable {
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             //fill the sql accordingly
-            if (user instanceof Owner) {
+            if (user.isOwner()) {
                 ps.setInt(1, ((Owner) user).getUnitId());
-            } else if (user instanceof Tenant) {
+            } else if (user.isResident()) {
                 ps.setInt(1, ((Tenant) user).getUnitId());
             }
 
@@ -191,7 +201,9 @@ public class DeliveriesController implements Initializable {
                         new Unit (rs.getInt("unit_id"), rs.getString("unit_id") ),
                         rs.getString("courier"),
                         rs.getString("description"),
-                        rs.getString("status")
+                        rs.getString("status"),
+                        rs.getObject("received_at", LocalDateTime.class),
+                        rs.getObject("picked_up_at", LocalDateTime.class)
                 );
 
                 //add to the table

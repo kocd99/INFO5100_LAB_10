@@ -53,8 +53,6 @@ public class LoginController implements Initializable {
         try {
             User user = login(username, password);
             if (user != null) {
-                System.out.println(user.getFullName());
-                System.out.println(user.getRole());
                 loadDashboard(user);
             } else {
                 System.out.println("error signing in");
@@ -100,12 +98,14 @@ public class LoginController implements Initializable {
                     case "OWNER":
                     case "TENANT":
 
+                        //
                         Unit unit = UnitsController.loadUnits(unitId).get(unitId);
 
                         if (unit == null) {
                             throw new SQLException("Unit not found.");
                         }
 
+                        
                         if (role.equals("OWNER")) {
                             Owner owner = unit.getOwner();
                             if (owner != null && owner.getId() == id) {

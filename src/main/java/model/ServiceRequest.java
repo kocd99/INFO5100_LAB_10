@@ -32,6 +32,9 @@ public class ServiceRequest {
         return unit;
     }
 
+    public String getUnitNumber() {
+        return unit.getUnitNumber();
+    }
     public String getTitle() {
         return title;
     }
