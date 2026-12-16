@@ -44,4 +44,4 @@ according to user responsibilities.
 
 ## Use Case Diagram
 
-![Use Case Diagram](./Lan10UseCase.png)
+![Use Case Diagram](./Lab10UseCase.png)
